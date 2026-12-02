@@ -994,6 +994,47 @@ body{background:var(--film)}
 .hp-frame::before{-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 82%,transparent 100%)}
 
 .sample-note{margin:1.1rem 0 0;font:400 .78rem/1.4 var(--sans);color:rgba(255,255,255,.5)}
+
+/* v7q  home motion: one orchestrated entrance, a scan-in portrait, a grid that answers the pointer, parallax */
+.hero-text{translate:0 calc(var(--hs,0) * -80px);transform:translate3d(calc(var(--px,0) * 8px),calc(var(--py,0) * 6px),0)}
+.hero-photo{translate:0 calc(var(--hs,0) * 46px);transform:translate3d(calc(var(--px,0) * -16px),calc(var(--py,0) * -10px),0)}
+.h-bg{translate:0 calc(var(--hs,0) * 120px);transform:translate3d(calc(var(--px,0) * -10px),calc(var(--py,0) * -8px),0) scale(1.03)}
+@keyframes hup{from{opacity:0;translate:0 26px;filter:blur(6px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+.hero-text>*,.hcred{opacity:0}
+.hero-text>.hname,.hero-text>.hbadges{opacity:1}
+body.live .hero-text>*{animation:hup 1s cubic-bezier(.16,1,.3,1) both}
+body.live .hero-text>.hspec{animation-delay:.1s}
+body.live .hero-text>.hname,body.live .hero-text>.hbadges{animation:none}
+body.live .hero-text>.hrole{animation-delay:.7s}
+body.live .hero-text>.hsum{animation-delay:.85s}
+body.live .hero-text>.acts{animation-delay:1s}
+body.live .hero-text>.sample-note{animation-delay:1.75s}
+.hbadges li{opacity:0;transition:transform .45s cubic-bezier(.16,1,.3,1),border-color .45s,background .45s}
+body.live .hbadges li{animation:hup .9s cubic-bezier(.16,1,.3,1) both}
+body.live .hbadges li:nth-child(1){animation-delay:1.15s}body.live .hbadges li:nth-child(2){animation-delay:1.27s}
+body.live .hbadges li:nth-child(3){animation-delay:1.39s}body.live .hbadges li:nth-child(4){animation-delay:1.51s}
+.hbadges li:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.34);background:rgba(18,18,18,.82)}
+.hbadges li:first-child:hover{border-color:rgba(255,106,31,.8)}
+body.live .hcred{animation:hup 1s cubic-bezier(.16,1,.3,1) 2.05s both}
+.hname .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .14em;margin-bottom:-.14em}
+.hname .w>i{display:inline-block;font-style:normal;translate:0 108%}
+body.live .hname .w>i{animation:hword 1.15s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(.22s + var(--d,0) * .1s)}
+@keyframes hword{to{translate:0 0}}
+#hero .btn{transition:transform .5s cubic-bezier(.16,1,.3,1),background .3s,color .3s,border-color .3s}
+.hp-frame img{clip-path:inset(0 0 100% 0)}
+body.live .hp-frame img{animation:pscan 2s cubic-bezier(.65,0,.25,1) .5s both,pbreath 8s ease-in-out 2.6s infinite alternate}
+@keyframes pscan{0%{clip-path:inset(0 0 100% 0);filter:brightness(2.4) contrast(.6) grayscale(1)}55%{filter:brightness(1.3) contrast(.9) grayscale(.5)}100%{clip-path:inset(0 0 0 0);filter:none}}
+@keyframes pbreath{from{scale:1}to{scale:1.016}}
+.hp-frame .scanl{position:absolute;left:-8%;right:-8%;top:0;height:2px;z-index:3;opacity:0;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95) 22%,rgba(255,255,255,.95) 78%,transparent);box-shadow:0 0 22px 4px rgba(200,228,255,.5)}
+body.live .hp-frame .scanl{animation:pscanl 2s cubic-bezier(.65,0,.25,1) .5s both}
+@keyframes pscanl{0%{top:0;opacity:0}5%{opacity:1}90%{opacity:.9}100%{top:100%;opacity:0}}
+@media (max-width:860px){.hero-text,.h-bg{transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .hero-text>*,.hcred,.hbadges li{opacity:1!important;animation:none!important}
+  .hname .w>i{translate:none!important;animation:none!important}
+  .hp-frame img{clip-path:none!important;animation:none!important}.hp-frame .scanl{display:none}
+  .hero-text,.hero-photo,.h-bg{translate:none!important;transform:none!important}
+}
 </style>
 </head>
 <body>
@@ -1051,7 +1092,7 @@ body{background:var(--film)}
     </div>
     <figure class="hero-photo" id="hport">
       <div class="hp-frame">
-        <img src="assets/kar_cut.webp" alt="Dr. Manas Ranjan Kar in a white coat at Apollo Hospitals">
+        <img src="assets/kar_cut.webp" alt="Dr. Manas Ranjan Kar in a white coat at Apollo Hospitals"><i class="scanl" aria-hidden="true"></i>
         <span class="dcm tl mono">Apollo Hospitals<br>Bhubaneswar</span><span class="dcm tr mono">Interventional<br>neuroradiology</span>
       </div>
       <dl class="hcred">
@@ -1405,7 +1446,7 @@ function setLang(l){SG=null;
   $$("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(!("en" in el.dataset))el.dataset.en=el.innerHTML;el.innerHTML=(l==="or"&&OR[k])?OR[k]:el.dataset.en;});
   $$(".lang button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===l)));
   try{localStorage.setItem("mrk-lang",l);}catch(e){}
-  splitName();renderDest(curDest);
+  splitName();renderDest(curDest);if(window.splitHName)window.splitHName();
 }
 $$(".lang button").forEach(b=>b.addEventListener("click",()=>{setLang(b.dataset.lang);audio.click();}));
 
@@ -1859,24 +1900,49 @@ function onResize(){WR=null;OM=null;SG=null;}
 addEventListener("resize",onResize);
 function boot(){
 
-  /* home background: a slowly warping grid, drawn live so it stays sharp at any size */
-  (function(){const c=$("#hgrid");if(!c)return;const x=c.getContext("2d");let on=true,raf=0;
+  /* home: a living grid that answers the pointer, sends slow pulses out from behind Dr. Kar,
+     settles into shape after the intro, and drives parallax and magnetic buttons */
+  (function(){const hero=$("#hero"),c=$("#hgrid");if(!c||!hero)return;const x=c.getContext("2d");
     const wells=[[.70,.30,1,.20,.11,.07],[.34,.66,-1,.24,.09,.05],[.88,.80,.85,.17,.07,.12],[.12,.18,-.7,.18,.13,.08]];
-    function H(px,py,t,w,h){const m=Math.max(w,h);let v=0;
+    const S={on:true,raf:0,born:0,mx:0,my:0,sx:0,sy:0,act:false,pa:0,pulses:[],next:2.4,px:0,py:0};
+    const mags=$$("#hero .acts .btn");
+    function origin(){const f=$("#hport .hp-frame"),hr=hero.getBoundingClientRect();if(!f)return[hr.width*.75,hr.height*.4];const b=f.getBoundingClientRect();return[b.left-hr.left+b.width*.5,b.top-hr.top+b.height*.3];}
+    function H(px,py,t,w,h,amp){const m=Math.max(w,h);let v=0;
       for(const k of wells){const cx=(k[0]+Math.sin(t*k[4]+k[1]*6)*.07)*w,cy=(k[1]+Math.cos(t*k[5]+k[0]*5)*.07)*h,s=k[3]*m,dx=px-cx,dy=py-cy;v+=k[2]*Math.exp(-(dx*dx+dy*dy)/(2*s*s));}
-      return v+.32*Math.sin(px/m*5.2+t*.21)*Math.cos(py/m*4.1-t*.16);}
-    function draw(t){const [w,h]=fitCanvas(c,x);x.clearRect(0,0,w,h);const st=w<700?20:26,A=Math.max(w,h)*1.9,e=2;
-      const cols=Math.ceil(w/st)+6,rows=Math.ceil(h/st)+6,P=new Float32Array(cols*rows*2);
-      for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const px=(i-3)*st,py=(j-3)*st,gx=(H(px+e,py,t,w,h)-H(px-e,py,t,w,h))/(2*e),gy=(H(px,py+e,t,w,h)-H(px,py-e,t,w,h))/(2*e),o=(j*cols+i)*2;P[o]=px-gx*A*26;P[o+1]=py-gy*A*26;}
-      x.lineWidth=1.2;x.strokeStyle="rgba(255,255,255,.7)";x.lineJoin="round";x.beginPath();
+      v=amp*(v+.32*Math.sin(px/m*5.2+t*.21)*Math.cos(py/m*4.1-t*.16));
+      if(S.pa>.002){const dx=px-S.sx,dy=py-S.sy,s=.075*m;v-=S.pa*.9*Math.exp(-(dx*dx+dy*dy)/(2*s*s));}
+      for(const p of S.pulses){const dx=px-p.x,dy=py-p.y,d=Math.sqrt(dx*dx+dy*dy)-p.r,wd=.03*m;v+=p.a*Math.exp(-(d*d)/(2*wd*wd));}
+      return v;}
+    function draw(t,dt){const [w,h]=fitCanvas(c,x);x.clearRect(0,0,w,h);const m=Math.max(w,h);
+      const age=S.born?t-S.born:0,amp=reduce?1:sm(.2,2.6,age),alpha=reduce?1:sm(0,1.4,age);if(alpha<=0)return;
+      for(const p of S.pulses){p.r+=dt*m*.26;p.a*=Math.pow(.62,dt);}S.pulses=S.pulses.filter(p=>p.r<m*1.3&&p.a>.01);
+      if(!reduce&&S.born&&t>S.next){const o=origin();S.pulses.push({x:o[0],y:o[1],r:0,a:.42});S.next=t+4.2;}
+      const st=w<700?20:26,A=m*1.9,e=2,cols=Math.ceil(w/st)+6,rows=Math.ceil(h/st)+6,P=new Float32Array(cols*rows*2);
+      for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const px=(i-3)*st,py=(j-3)*st,gx=(H(px+e,py,t,w,h,amp)-H(px-e,py,t,w,h,amp))/(2*e),gy=(H(px,py+e,t,w,h,amp)-H(px,py-e,t,w,h,amp))/(2*e),o=(j*cols+i)*2;P[o]=px-gx*A*26;P[o+1]=py-gy*A*26;}
+      let ss="rgba(255,255,255,.62)";
+      if(S.pa>.02){const g=x.createRadialGradient(S.sx,S.sy,0,S.sx,S.sy,300);g.addColorStop(0,`rgba(255,255,255,${(.62+.36*S.pa).toFixed(3)})`);g.addColorStop(1,"rgba(255,255,255,.62)");ss=g;}
+      x.globalAlpha=alpha;x.lineWidth=1.2;x.strokeStyle=ss;x.lineJoin="round";x.beginPath();
       for(let j=0;j<rows;j++){for(let i=0;i<cols;i++){const o=(j*cols+i)*2;i?x.lineTo(P[o],P[o+1]):x.moveTo(P[o],P[o+1]);}}
       for(let i=0;i<cols;i++){for(let j=0;j<rows;j++){const o=(j*cols+i)*2;j?x.lineTo(P[o],P[o+1]):x.moveTo(P[o],P[o+1]);}}
-      x.stroke();}
-    function loop(now){raf=0;if(!on)return;draw(now/1000);raf=requestAnimationFrame(loop);}
-    if(reduce){draw(12);addEventListener("resize",()=>draw(12));return;}
-    new IntersectionObserver(es=>{on=es[0].isIntersecting;if(on&&!raf)raf=requestAnimationFrame(loop);}).observe($("#hero"));
-    raf=requestAnimationFrame(loop);})();
-  
+      x.stroke();x.globalAlpha=1;}
+    let last=0;
+    function loop(now){S.raf=0;if(!S.on)return;const t=now/1000,dt=Math.min(.05,last?t-last:.016);last=t;
+      if(!S.born&&document.body.classList.contains("live"))S.born=t;
+      S.pa=lerp(S.pa,S.act?1:0,.06);S.sx=lerp(S.sx,S.mx,.14);S.sy=lerp(S.sy,S.my,.14);
+      const w=hero.clientWidth,h=hero.clientHeight,tx=S.act?S.mx/w-.5:0,ty=S.act?S.my/h-.5:0;S.px=lerp(S.px,tx,.07);S.py=lerp(S.py,ty,.07);
+      hero.style.setProperty("--px",S.px.toFixed(4));hero.style.setProperty("--py",S.py.toFixed(4));
+      hero.style.setProperty("--hs",clamp(scrollY/Math.max(1,h),0,1).toFixed(4));
+      if(S.act){const hr=hero.getBoundingClientRect();for(const b of mags){const r=b.getBoundingClientRect(),dx=S.mx+hr.left-(r.left+r.width/2),dy=S.my+hr.top-(r.top+r.height/2),d=Math.hypot(dx,dy),k=d<120?(1-d/120):0;b.style.transform=k?`translate(${(dx*.22*k).toFixed(1)}px,${(dy*.3*k).toFixed(1)}px)`:"";}}
+      draw(t,dt);S.raf=requestAnimationFrame(loop);}
+    if(reduce){S.born=1;draw(12,0);addEventListener("resize",()=>draw(12,0));return;}
+    hero.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const r=hero.getBoundingClientRect();S.mx=e.clientX-r.left;S.my=e.clientY-r.top;if(!S.act){S.sx=S.mx;S.sy=S.my;}S.act=true;},{passive:true});
+    hero.addEventListener("pointerleave",()=>{S.act=false;for(const b of mags)b.style.transform="";});
+    hero.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse")return;const r=hero.getBoundingClientRect();S.pulses.push({x:e.clientX-r.left,y:e.clientY-r.top,r:0,a:.5});},{passive:true});
+    new IntersectionObserver(es=>{S.on=es[0].isIntersecting;if(S.on&&!S.raf)S.raf=requestAnimationFrame(loop);}).observe(hero);
+    S.raf=requestAnimationFrame(loop);})();
+  /* the name rises word by word */
+  window.splitHName=function(){const h=$("#hero-name");if(!h||h.querySelector(".w"))return;if(!("en" in h.dataset))h.dataset.en=h.innerHTML;const t=h.textContent.trim();h.setAttribute("aria-label",t);h.innerHTML=t.split(/\s+/).map((w,i)=>`<span class="w" aria-hidden="true" style="--d:${i}"><i>${w}</i></span>`).join(" ");};
+  window.splitHName();
   buildRuler();splitName();buildFaq();buildIdx();renderDest("brain",false);
   let saved="en";try{saved=localStorage.getItem("mrk-lang")||"en";}catch(e){}if(saved==="or")setLang("or");
   if(reduce){endLoader(true);openClinical();}
