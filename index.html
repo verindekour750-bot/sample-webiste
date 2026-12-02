@@ -18,7 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Physician","name":"Dr. Manas Ranjan Kar","description":"Senior Consultant, Endovascular and Interventional Neuroradiology","knowsAbout":["Interventional neuroradiology","Endovascular stroke treatment","Brain aneurysm coiling","Interventional radiology"],"telephone":"+91-80930-60178","hospitalAffiliation":{"@type":"Hospital","name":"Apollo Hospitals, Bhubaneswar","address":{"@type":"PostalAddress","streetAddress":"Plot No 251, Sainik School Road, Unit 15, Gajapati Nagar","addressLocality":"Bhubaneswar","addressRegion":"Odisha","postalCode":"751005","addressCountry":"IN"}}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Martian+Mono:wdth,wght@75..112.5,100..800&family=Noto+Serif+Oriya:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Martian+Mono:wdth,wght@75..112.5,100..800&family=Noto+Serif+Oriya:wght@400;600;700&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&display=swap" rel="stylesheet">
 <style>
 :root{
   --black:#000;
@@ -1035,6 +1035,29 @@ body.live .hp-frame .scanl{animation:pscanl 2s cubic-bezier(.65,0,.25,1) .5s bot
   .hp-frame img{clip-path:none!important;animation:none!important}.hp-frame .scanl{display:none}
   .hero-text,.hero-photo,.h-bg{translate:none!important;transform:none!important}
 }
+
+/* v7r  home typography: Fraunces for the name and role, a readable sans for the rest, one bright accent */
+:root{--display:"Fraunces","EB Garamond",Georgia,serif;--spark:#FF6B1F}
+#hero .hname{font-family:var(--display);font-weight:330;font-variation-settings:"opsz" 144,"SOFT" 25;letter-spacing:-.028em;line-height:.93}
+#hero .hrole{font-family:var(--display);font-style:italic;font-weight:320;font-variation-settings:"opsz" 32,"SOFT" 70;font-size:clamp(1.2rem,1.6vw,1.55rem);line-height:1.34;color:rgba(255,255,255,.92);opacity:1;max-width:36ch}
+#hero .hspec{font:600 .8rem/1.3 var(--sans);letter-spacing:.03em;text-transform:none;font-stretch:100%;color:var(--spark);display:flex;align-items:center;gap:.75rem}
+#hero .hspec::before{content:"";flex:0 0 30px;height:1px;background:var(--spark)}
+#hero .hsum{font:400 1.06rem/1.72 var(--sans);color:rgba(255,255,255,.8);max-width:52ch}
+#hero .hbadges em{font-family:var(--display);font-weight:400;font-style:italic;font-variation-settings:"opsz" 24,"SOFT" 50;font-size:1.14rem}
+#hero .hbadges li{font-size:.84rem;line-height:1.5;color:rgba(255,255,255,.66)}
+#hero .hbadges li:first-child{border-color:rgba(255,107,31,.6);background:linear-gradient(180deg,rgba(255,107,31,.18),rgba(255,107,31,.03))}
+#hero .hbadges li:first-child em{color:#FFB48A}
+#hero .btn{font:500 1rem/1 var(--sans);letter-spacing:.01em}
+#hero .btn.book:hover{background:var(--spark);border-color:var(--spark);color:#000}
+#hero .btn.ghost:hover{border-color:var(--spark);color:#fff}
+.wm b{font-family:var(--display);font-weight:420;font-variation-settings:"opsz" 36}
+.chip.bk{font-family:var(--display);font-weight:450;font-variation-settings:"opsz" 30}
+.hcred dd{font-size:.8rem;line-height:1.5;color:rgba(255,255,255,.86)}
+.sample-note{font-size:.8rem;color:rgba(255,255,255,.55)}
+.hp-frame .scanl{background:linear-gradient(90deg,transparent,rgba(255,150,90,.95) 22%,rgba(255,255,255,.98) 50%,rgba(255,150,90,.95) 78%,transparent);box-shadow:0 0 22px 4px rgba(255,107,31,.35)}
+/* the photo is small at source: show it at a size it can hold */
+.hp-frame{height:clamp(360px,calc(100svh - 19rem),580px)}
+@media (max-width:860px){.hp-frame{height:min(48svh,440px)}#hero .hsum{font-size:.98rem}}
 </style>
 </head>
 <body>
@@ -1921,10 +1944,12 @@ function boot(){
       for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const px=(i-3)*st,py=(j-3)*st,gx=(H(px+e,py,t,w,h,amp)-H(px-e,py,t,w,h,amp))/(2*e),gy=(H(px,py+e,t,w,h,amp)-H(px,py-e,t,w,h,amp))/(2*e),o=(j*cols+i)*2;P[o]=px-gx*A*26;P[o+1]=py-gy*A*26;}
       let ss="rgba(255,255,255,.62)";
       if(S.pa>.02){const g=x.createRadialGradient(S.sx,S.sy,0,S.sx,S.sy,300);g.addColorStop(0,`rgba(255,255,255,${(.62+.36*S.pa).toFixed(3)})`);g.addColorStop(1,"rgba(255,255,255,.62)");ss=g;}
-      x.globalAlpha=alpha;x.lineWidth=1.2;x.strokeStyle=ss;x.lineJoin="round";x.beginPath();
-      for(let j=0;j<rows;j++){for(let i=0;i<cols;i++){const o=(j*cols+i)*2;i?x.lineTo(P[o],P[o+1]):x.moveTo(P[o],P[o+1]);}}
-      for(let i=0;i<cols;i++){for(let j=0;j<rows;j++){const o=(j*cols+i)*2;j?x.lineTo(P[o],P[o+1]):x.moveTo(P[o],P[o+1]);}}
-      x.stroke();x.globalAlpha=1;}
+      x.globalAlpha=alpha;x.lineWidth=1.2;x.lineJoin="round";const pth=new Path2D();
+      for(let j=0;j<rows;j++){for(let i=0;i<cols;i++){const o=(j*cols+i)*2;i?pth.lineTo(P[o],P[o+1]):pth.moveTo(P[o],P[o+1]);}}
+      for(let i=0;i<cols;i++){for(let j=0;j<rows;j++){const o=(j*cols+i)*2;j?pth.lineTo(P[o],P[o+1]):pth.moveTo(P[o],P[o+1]);}}
+      x.strokeStyle=ss;x.stroke(pth);
+      for(const p of S.pulses){const wd=m*.03,g=x.createRadialGradient(p.x,p.y,Math.max(0,p.r-wd*2.4),p.x,p.y,p.r+wd*2.4),k=Math.min(1,p.a/.42);g.addColorStop(0,"rgba(255,107,31,0)");g.addColorStop(.5,`rgba(255,120,48,${(.9*k).toFixed(3)})`);g.addColorStop(1,"rgba(255,107,31,0)");x.lineWidth=1.5;x.strokeStyle=g;x.stroke(pth);}
+      x.globalAlpha=1;}
     let last=0;
     function loop(now){S.raf=0;if(!S.on)return;const t=now/1000,dt=Math.min(.05,last?t-last:.016);last=t;
       if(!S.born&&document.body.classList.contains("live"))S.born=t;
