@@ -1063,6 +1063,78 @@ body.live .hp-frame .scanl{animation:pscanl 2s cubic-bezier(.65,0,.25,1) .5s bot
 .hp-frame{aspect-ratio:668/635}
 .hp-frame img{object-fit:cover;object-position:50% 0}
 @media (max-width:860px){.hp-frame{aspect-ratio:auto;height:min(50svh,460px)}.hp-frame img{object-position:50% 10%}}
+
+/* =====================================================================
+   v7t  phones: layout after gastrosurgeonodisha.com's mobile view
+   ===================================================================== */
+.mbtn,.mbar,.msheet{display:none}
+.hbadges .dup{display:none}
+@media (max-width:760px){
+  .bar .lang,.bar .skip,.bar .chip.bk{display:none}
+  .wm .short{display:none}.wm .full{display:inline}
+  .wm b{font-size:1.06rem}
+  .mbtn{display:inline-flex;align-items:center;gap:.6rem;border-radius:999px;padding:.6rem 1rem .6rem .9rem;font:500 .92rem/1 var(--sans);text-transform:none;letter-spacing:.01em}
+  .mbars{display:grid;gap:4px}.mbars i{display:block;width:16px;height:1.5px;background:currentColor}
+  /* menu sheet */
+  .msheet:not([hidden]){display:flex;flex-direction:column;position:fixed;inset:0;z-index:96;background:#000;color:#fff;padding:1rem var(--pad) calc(1.2rem + env(safe-area-inset-bottom));overflow:auto;opacity:0;transition:opacity .3s}
+  .msheet.open{opacity:1}
+  .ms-head{display:flex;align-items:center;justify-content:space-between;padding:.1rem 0 1.2rem;border-bottom:1px solid rgba(255,255,255,.12)}
+  .ms-name{font:420 1.06rem/1 var(--display)}
+  .ms-close{position:relative;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:none;cursor:pointer}
+  .ms-close i{position:absolute;left:13px;right:13px;top:21px;height:1.5px;background:#fff;rotate:45deg}.ms-close i+i{rotate:-45deg}
+  .ms-nav{display:flex;flex-direction:column;padding:.6rem 0 1rem}
+  .ms-nav button{display:flex;align-items:baseline;gap:.9rem;padding:.62rem 0;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.07);color:#fff;text-align:left;cursor:pointer;opacity:0;translate:0 10px;transition:opacity .4s calc(var(--k)*.03s + .05s),translate .5s cubic-bezier(.16,1,.3,1) calc(var(--k)*.03s + .05s)}
+  .msheet.open .ms-nav button{opacity:1;translate:0 0}
+  .ms-nav .n{font:600 .72rem/1 var(--sans);color:var(--spark);min-width:1.4rem}
+  .ms-nav .t{font:400 1.55rem/1.15 var(--display);font-variation-settings:"opsz" 48}
+  .ms-foot{margin-top:auto;display:grid;gap:.7rem;padding-top:.6rem}
+  .ms-row{display:flex;gap:.6rem;flex-wrap:wrap}
+  .msl{display:flex;border:1px solid rgba(255,255,255,.35);border-radius:999px;overflow:hidden}
+  .msl button{background:none;border:0;color:#fff;padding:.75rem 1.05rem;font:500 .9rem/1 var(--sans);opacity:.55;cursor:pointer}
+  .msl button[aria-pressed="true"]{opacity:1;background:rgba(255,255,255,.14)}
+  .ms-cv,.ms-link{flex:1;display:flex;align-items:center;justify-content:center;padding:.8rem 1rem;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:none;color:#fff;font:500 .9rem/1 var(--sans);text-decoration:none;cursor:pointer}
+  .ms-book{height:56px;border:0;border-radius:999px;background:var(--spark);color:#000;font:600 1.05rem/1 var(--sans);cursor:pointer}
+  /* quick-action bar */
+  .mbar{display:grid;grid-template-columns:1fr 1fr 1.55fr;position:fixed;left:0;right:0;bottom:0;z-index:45;height:calc(60px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:rgba(0,0,0,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.12);transition:transform .5s cubic-bezier(.16,1,.3,1)}
+  .mbar.off{transform:translateY(110%)}
+  .mbar a,.mbar button{display:flex;align-items:center;justify-content:center;gap:.45rem;font:600 .9rem/1 var(--sans);color:#fff;text-decoration:none;background:none;border:0;border-right:1px solid rgba(255,255,255,.1);cursor:pointer}
+  .mbar svg{width:17px;height:17px;fill:currentColor}
+  .mbar .mb-book{background:var(--spark);color:#000;border:0;font-size:.95rem}
+  body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+}
+@media (max-width:360px){.mbar a span{font-size:.84rem}.mbar .mb-book{font-size:.88rem}}
+
+/* home on phones: name first, the portrait under it, then the essentials */
+@media (max-width:860px){
+  #hero{padding-top:4.4rem}
+  .hero-text{display:contents}
+  .hero-grid{gap:0;grid-template-columns:minmax(0,1fr)}
+  #hero .hspec{order:1;margin:0 0 .8rem}
+  #hero .hname{order:2;position:relative;z-index:3;font-size:clamp(2.9rem,14.2vw,4.8rem);line-height:.9;letter-spacing:-.03em}
+  .hp-frame{order:3;margin:-1.6rem calc(var(--pad)*-1) 0;height:min(54svh,470px);transform:translate3d(0,calc(var(--hs,0) * 70px),0)}
+  #hero .hrole{order:4;position:relative;z-index:3;margin:-2.2rem 0 0;font-size:1.22rem;max-width:30ch}
+  #hero .hsum{order:5;margin:.9rem 0 0;font-size:.97rem;line-height:1.65}
+  #hero .acts{order:6;display:grid;grid-template-columns:1.35fr 1fr;gap:.6rem;margin-top:1.4rem}
+  #hero .acts .btn{justify-content:center;height:54px;padding:0 1rem;border-radius:999px;font-size:1rem}
+  #hero .acts .btn.book{background:var(--spark);border-color:var(--spark);color:#000}
+  #hero .acts .btn.ghost{background:rgba(0,0,0,.6);border-color:rgba(255,255,255,.42)}
+  #hero .hbadges{order:7;display:block;white-space:nowrap;overflow:hidden;margin:1.6rem calc(var(--pad)*-1) 0;padding:0 0 0 var(--pad);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent)}
+  #hero .hbadges li{display:inline-flex;flex-direction:column;vertical-align:top;white-space:normal;width:14.5rem;min-height:6.6rem;margin-right:.6rem;border-radius:16px;padding:.9rem 1rem}
+  #hero .hbadges .dup{display:inline-flex}
+  body.live #hero .hbadges.marq li{animation:hup .9s cubic-bezier(.16,1,.3,1) both,bmarq var(--mdur,30s) linear 2.2s infinite}
+  #hero .hbadges.marq:active li{animation-play-state:running,paused}
+  .hcred{order:8;grid-template-columns:1fr 1fr;gap:1rem 1.1rem;padding:1.05rem 1.05rem 1.1rem;border-radius:16px;margin-top:1.2rem}
+  .hcred div:nth-child(2){display:block}
+  .hcred div:nth-child(3){grid-column:1/-1}
+  .hcred dt{color:var(--spark)}
+  #hero .sample-note{order:9;margin-top:1rem}
+  .h-bg::after{background:linear-gradient(180deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.3) 5%,rgba(0,0,0,0) 10%,rgba(0,0,0,0) 30%,rgba(0,0,0,.72) 40%,rgba(0,0,0,.86) 70%,#000 100%)}
+}
+@keyframes bmarq{to{transform:translateX(var(--mshift,-50%))}}
+@media (prefers-reduced-motion:reduce){.hp-frame{transform:none!important}}
+
+@media (max-width:860px){#hero .hname{font-size:clamp(3rem,16.4vw,5.2rem)}#hero .acts .btn{white-space:nowrap}}
+@media (max-width:400px){#hero .acts{grid-template-columns:1.62fr 1fr;gap:.5rem}#hero .acts .btn{font-size:.95rem;padding:0 .7rem}}
 </style>
 </head>
 <body>
@@ -1078,6 +1150,7 @@ body.live .hp-frame .scanl{animation:pscanl 2s cubic-bezier(.65,0,.25,1) .5s bot
     <span class="mono">Interventional neuroradiology, Apollo Bhubaneswar</span>
   </a>
   <div class="ctl">
+    <button class="chip mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="msheet"><span class="mbars" aria-hidden="true"><i></i><i></i></span><span data-i18n="menu">Menu</span></button>
     <button class="chip bk" type="button" data-book><span class="bk-f" data-i18n="bookfull">Book appointment</span><span class="bk-s" data-i18n="book">Book</span></button>
     <div class="lang mono" role="group" aria-label="Language">
       <button type="button" data-lang="en" aria-pressed="true">EN</button>
@@ -1086,6 +1159,20 @@ body.live .hp-frame .scanl{animation:pscanl 2s cubic-bezier(.65,0,.25,1) .5s bot
     <button class="chip mono skip" id="skip" type="button"><span data-i18n="skip">Skip the journey</span><em data-i18n="skipsub">Clinical view</em></button>
   </div>
 </div>
+<div id="msheet" class="msheet" hidden role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="ms-head"><span class="ms-name">Dr. Manas Ranjan Kar</span><button type="button" class="ms-close" id="msclose" aria-label="Close menu"><i></i><i></i></button></div>
+  <nav class="ms-nav" id="msnav" aria-label="Sections"></nav>
+  <div class="ms-foot">
+    <div class="ms-row"><div class="lang msl" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="or" aria-pressed="false" class="or">ଓଡ଼ିଆ</button></div><button type="button" class="ms-cv" id="mscv">Clinical view</button></div>
+    <button type="button" class="ms-book" data-book><span data-i18n="bookfull">Book appointment</span></button>
+    <div class="ms-row"><a class="ms-link" href="tel:+918093060178">Call +91 80930 60178</a><a class="ms-link" href="https://wa.me/918093060178?text=Hello%2C%20I%20would%20like%20to%20book%20a%20consultation%20with%20Dr.%20Manas%20Ranjan%20Kar." target="_blank" rel="noopener">WhatsApp</a></div>
+  </div>
+</div>
+<nav class="mbar off" id="mbar" aria-label="Quick actions">
+  <a href="tel:+918093060178"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.6a1 1 0 0 1-.25 1z"/></svg><span data-i18n="call">Call</span></a>
+  <a href="https://wa.me/918093060178?text=Hello%2C%20I%20would%20like%20to%20book%20a%20consultation%20with%20Dr.%20Manas%20Ranjan%20Kar." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.3-.7a11.3 11.3 0 0 1-4.4-3.9 5 5 0 0 1-1-2.7 2.9 2.9 0 0 1 .9-2.2 1 1 0 0 1 .7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6a8.2 8.2 0 0 0 1.5 1.9 7.4 7.4 0 0 0 2.2 1.3c.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3a2.3 2.3 0 0 1-.1 1.2z"/></svg><span>WhatsApp</span></a>
+  <button type="button" class="mb-book" data-book><span data-i18n="bookfull">Book appointment</span></button>
+</nav>
 
 <!-- ============ 00 LOADER ============ -->
 <div id="loader" role="dialog" aria-label="Intro">
@@ -1444,7 +1531,7 @@ const fmtIN=n=>Math.round(n).toLocaleString("en-IN");
    1. LANGUAGE
    ========================================================= */
 const OR={
-  "sound":"ଧ୍ୱନି","skip":"ଯାତ୍ରା ଛାଡ଼ନ୍ତୁ","skipsub":"ସରଳ ଦୃଶ୍ୟ","book":"ବୁକ୍","bookfull":"ଆପଏଣ୍ଟମେଣ୍ଟ ବୁକ୍ କରନ୍ତୁ",
+  "sound":"ଧ୍ୱନି","skip":"ଯାତ୍ରା ଛାଡ଼ନ୍ତୁ","skipsub":"ସରଳ ଦୃଶ୍ୟ","book":"ବୁକ୍","bookfull":"ଆପଏଣ୍ଟମେଣ୍ଟ ବୁକ୍ କରନ୍ତୁ","menu":"ମେନୁ","call":"କଲ୍",
   "ld.hint":"କଣ୍ଟ୍ରାଷ୍ଟ ଦେବା ପାଇଁ ଆଲୋକଟିକୁ ଛୁଅଁନ୍ତୁ","ld.skip":"ପରିଚୟ ଛାଡ଼ନ୍ତୁ",
   "h.l1":"ସେ ଏହାର ଚିକିତ୍ସା କରନ୍ତି।","h.l2":"ଭିତରୁ।","h.hint":"ଶରୀର ଉପରେ ଲେନ୍ସ ଘୁଞ୍ଚାନ୍ତୁ","h.scroll":"ଭିତରକୁ ଯିବା ପାଇଁ ସ୍କ୍ରୋଲ୍ କରନ୍ତୁ",
   "e.app":"ହାତଗଣ୍ଠି।","e.appsub":"ତାଙ୍କର ଅନେକ ଚିକିତ୍ସା ଏଠାରୁ, ବୁଢ଼ା ଆଙ୍ଗୁଠି ପାର୍ଶ୍ୱର ରେଡିଆଲ୍ ଧମନୀରୁ ଆରମ୍ଭ ହୁଏ।",
@@ -1973,6 +2060,29 @@ function boot(){
   /* the name rises word by word */
   window.splitHName=function(){const h=$("#hero-name");if(!h||h.querySelector(".w"))return;if(!("en" in h.dataset))h.dataset.en=h.innerHTML;const t=h.textContent.trim();h.setAttribute("aria-label",t);h.innerHTML=t.split(/\s+/).map((w,i)=>`<span class="w" aria-hidden="true" style="--d:${i}"><i>${w}</i></span>`).join(" ");};
   window.splitHName();
+
+  /* phones: menu sheet, quick-action bar, sliding highlights */
+  (function(){const btn=$("#mbtn"),sh=$("#msheet"),nav=$("#msnav"),mb=$("#mbar");if(!btn||!sh||!mb)return;
+    nav.innerHTML=IDX.map((x,i)=>`<button type="button" data-i="${i}" style="--k:${i}"><span class="n">${String(i+1).padStart(2,"0")}</span><span class="t">${x[2]}</span></button>`).join("");
+    const hide=new Set();
+    function upd(){mb.classList.toggle("off",hide.size>0||!document.body.classList.contains("live")||!sh.hidden||document.documentElement.classList.contains("clinical-open")||!!document.querySelector("#lightbox:not([hidden])"));}
+    function open(){sh.hidden=false;requestAnimationFrame(()=>sh.classList.add("open"));btn.setAttribute("aria-expanded","true");document.body.style.overflow="hidden";upd();setTimeout(()=>$("#msclose").focus({preventScroll:true}),60);}
+    function close(then){sh.classList.remove("open");btn.setAttribute("aria-expanded","false");document.body.style.overflow="";setTimeout(()=>{sh.hidden=true;upd();if(then)then();},280);}
+    btn.addEventListener("click",open);$("#msclose").addEventListener("click",()=>close());
+    addEventListener("keydown",e=>{if(e.key==="Escape"&&!sh.hidden)close();});
+    $$("#msnav button").forEach(b=>b.addEventListener("click",()=>close(()=>scrollTo({top:idxTop(IDX[+b.dataset.i])+2,behavior:reduce?"auto":"smooth"}))));
+    $("#mscv").addEventListener("click",()=>close(()=>openClinical()));
+    $$("#msheet [data-book]").forEach(b=>b.addEventListener("click",()=>close()));
+    const io=new IntersectionObserver(es=>{es.forEach(e=>{e.isIntersecting?hide.add(e.target.id):hide.delete(e.target.id);});upd();},{rootMargin:"-86% 0px 0px 0px"});
+    ["entry","care","contact"].forEach(id=>{const el=$("#"+id);if(el)io.observe(el);});
+    addEventListener("scroll",upd,{passive:true});setTimeout(upd,reduce?0:2100);setInterval(upd,1500);
+    // highlights slide past on phones
+    const ul=$("#hero .hbadges"),mq=matchMedia("(max-width:860px)");
+    function marq(){if(!ul)return;if(mq.matches&&!reduce){if(!ul.querySelector(".dup")){[...ul.children].forEach(li=>{const d=li.cloneNode(true);d.classList.add("dup");d.setAttribute("aria-hidden","true");ul.appendChild(d);});}
+        requestAnimationFrame(()=>{const items=[...ul.children].filter(li=>!li.classList.contains("dup"));let w=0;items.forEach(li=>{const cs=getComputedStyle(li);w+=li.offsetWidth+parseFloat(cs.marginRight||0);});ul.style.setProperty("--mshift",(-w)+"px");ul.style.setProperty("--mdur",(w/34).toFixed(1)+"s");ul.classList.add("marq");});}
+      else ul.classList.remove("marq");}
+    marq();mq.addEventListener("change",marq);addEventListener("resize",()=>{if(mq.matches)marq();});})();
+  
   buildRuler();splitName();buildFaq();buildIdx();renderDest("brain",false);
   let saved="en";try{saved=localStorage.getItem("mrk-lang")||"en";}catch(e){}if(saved==="or")setLang("or");
   if(reduce){endLoader(true);openClinical();}
