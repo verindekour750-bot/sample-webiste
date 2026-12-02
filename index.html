@@ -1058,6 +1058,11 @@ body.live .hp-frame .scanl{animation:pscanl 2s cubic-bezier(.65,0,.25,1) .5s bot
 /* the photo is small at source: show it at a size it can hold */
 .hp-frame{height:clamp(360px,calc(100svh - 19rem),580px)}
 @media (max-width:860px){.hp-frame{height:min(48svh,440px)}#hero .hsum{font-size:.98rem}}
+
+/* v7s  new, sharper portrait (surgical cap, already on black) */
+.hp-frame{aspect-ratio:668/635}
+.hp-frame img{object-fit:cover;object-position:50% 0}
+@media (max-width:860px){.hp-frame{aspect-ratio:auto;height:min(50svh,460px)}.hp-frame img{object-position:50% 10%}}
 </style>
 </head>
 <body>
@@ -1115,7 +1120,7 @@ body.live .hp-frame .scanl{animation:pscanl 2s cubic-bezier(.65,0,.25,1) .5s bot
     </div>
     <figure class="hero-photo" id="hport">
       <div class="hp-frame">
-        <img src="assets/kar_cut.webp" alt="Dr. Manas Ranjan Kar in a white coat at Apollo Hospitals"><i class="scanl" aria-hidden="true"></i>
+        <img src="assets/kar_scrub.webp" alt="Dr. Manas Ranjan Kar in a white coat and surgical cap"><i class="scanl" aria-hidden="true"></i>
         <span class="dcm tl mono">Apollo Hospitals<br>Bhubaneswar</span><span class="dcm tr mono">Interventional<br>neuroradiology</span>
       </div>
       <dl class="hcred">
