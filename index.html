@@ -1135,6 +1135,19 @@ body.live .hp-frame .scanl{animation:pscanl 2s cubic-bezier(.65,0,.25,1) .5s bot
 
 @media (max-width:860px){#hero .hname{font-size:clamp(3rem,16.4vw,5.2rem)}#hero .acts .btn{white-space:nowrap}}
 @media (max-width:400px){#hero .acts{grid-template-columns:1.62fr 1fr;gap:.5rem}#hero .acts .btn{font-size:.95rem;padding:0 .7rem}}
+
+/* v7u  "What happens" on phones: shorter scroll, the vessel stays above the text, steps cross-fade */
+@media (max-width:760px){
+  #care{height:300vh}
+  #care .pin::after{content:"";position:absolute;left:0;right:0;bottom:0;height:44%;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(14,57,54,0) 0%,rgba(14,57,54,.9) 40%,rgba(14,57,54,.97) 100%)}
+  #care .cstep{display:block!important;visibility:hidden;opacity:0;transform:translateY(18px);bottom:calc(var(--pad)*1.8 + env(safe-area-inset-bottom));transition:opacity .4s ease,transform .6s cubic-bezier(.16,1,.3,1),visibility 0s linear .4s}
+  #care .cstep.on:not(.cur){opacity:0;visibility:hidden;transform:translateY(-12px)}
+  #care .cstep.cur{visibility:visible;opacity:1;transform:none;transition:opacity .45s ease .12s,transform .7s cubic-bezier(.16,1,.3,1) .12s,visibility 0s}
+  #care .cstep b{font-size:1.95rem}
+  #care .cstep p{font-size:1rem;line-height:1.55}
+}
+
+@media (max-width:860px){#hero .hbadges:not(.marq){overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory}#hero .hbadges:not(.marq) li{scroll-snap-align:start}}
 </style>
 </head>
 <body>
@@ -1865,12 +1878,12 @@ function careFrame(now){const sec=$("#care");if(!vis(sec))return;const p=prog(se
     const nx=q[0]+Math.cos(a)*1.8,ny=q[1]+Math.sin(a)*1.8;fctx.moveTo(q[0],q[1]);fctx.lineTo(nx,ny);fctx.moveTo(W-q[0],q[1]);fctx.lineTo(W-nx,ny);q[0]=nx;q[1]=ny;
     if(--q[2]<0||nx<0||nx>W/2||ny<0||ny>H){q[0]=Math.random()*W/2;q[1]=Math.random()*H;q[2]=(40+Math.random()*90)|0;}}
   fctx.stroke();
-  const [vw,vh]=fitCanvas(veinC,vctx);vctx.clearRect(0,0,vw,vh);const pg=sm(.04,.9,p),yh=vh*pg;
+  const [vw,vh]=fitCanvas(veinC,vctx);vctx.clearRect(0,0,vw,vh);const small=isSmall(),pg=small?sm(.015,.82,p):sm(.04,.9,p),yh=small?vh*(.15+pg*.5):vh*pg,DY=i=>small?.25+i*.095:.22+i*.155,REACH=i=>small?yh>=DY(i)*vh-1:pg>=DY(i)-.01;
   vctx.globalCompositeOperation="lighter";
   for(const mir of[1,-1]){const pts=[];for(let y=-10;y<=yh;y+=6){let x=veinX(y,t,vw,vh);if(mir<0)x=vw-x;pts.push([x,y]);}if(pts.length>1){line(vctx,pts,mir>0?2.8:1.3,EMB,mir>0?.95:.4);line(vctx,pts,.8,"255,238,214",mir>0?.95:.35);}}
   const xh=veinX(yh,t,vw,vh),gr=vctx.createRadialGradient(xh,yh,0,xh,yh,46);gr.addColorStop(0,"rgba(255,206,150,.95)");gr.addColorStop(1,"rgba(255,106,31,0)");vctx.fillStyle=gr;vctx.fillRect(xh-46,yh-46,92,92);
   vctx.globalCompositeOperation="source-over";
-  const steps=$$(".cstep");steps.forEach((el,i)=>{const yy=.22+i*.155,on=pg>=yy-.01;el.classList.toggle("on",on);el.classList.toggle("cur",on&&(i===steps.length-1||pg<.22+(i+1)*.155-.01));
+  const steps=$$(".cstep");steps.forEach((el,i)=>{const yy=DY(i),on=REACH(i);el.classList.toggle("on",on);el.classList.toggle("cur",on&&(i===steps.length-1||!REACH(i+1)));
     const y=yy*vh,x=veinX(y,t,vw,vh);if(y<=yh){vctx.fillStyle="#0E3936";vctx.strokeStyle="rgba(255,176,74,.95)";vctx.lineWidth=1.4;vctx.beginPath();vctx.arc(x,y,6,0,6.283);vctx.fill();vctx.stroke();}
     if(!isSmall()){el.style.top=(y-34)+"px";if(i%2===0){el.style.left=(x+54)+"px";el.style.right="auto";el.style.textAlign="left";}else{el.style.left="auto";el.style.right=(vw-x+54)+"px";el.style.textAlign="right";}}});
   $("#care-h").style.opacity=1-sm(.1,.2,p)*.0;}
@@ -2085,7 +2098,7 @@ function boot(){
   
   buildRuler();splitName();buildFaq();buildIdx();renderDest("brain",false);
   let saved="en";try{saved=localStorage.getItem("mrk-lang")||"en";}catch(e){}if(saved==="or")setLang("or");
-  if(reduce){endLoader(true);openClinical();}
+  if(reduce){endLoader(true);}
   requestAnimationFrame(frame);
 }
 if(document.fonts&&document.fonts.ready){Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]).then(boot);}else boot();
